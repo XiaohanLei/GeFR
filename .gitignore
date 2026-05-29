@@ -1,0 +1,28 @@
+.vscode/
+
+# Large data, artifacts and visualization outputs
+bc_data/
+outputs/
+temp_vis_results/
+vis_results/
+vis_scripts/
+third_party/
+
+# Python egg and distribution metadata
+*.egg
+*.egg-info
+online_il.egg-info/
+
+# Bytecode and caches
+__pycache__/
+*.py[cod]
+
+# Virtual environments
+venv/
+.venv/
+env/
+
+# Logs and temporary files
+*.log
+tmp/
+temp/

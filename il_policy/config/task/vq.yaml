@@ -1,0 +1,30 @@
+name: vq
+
+task_name: vq
+
+image_shape: &image_shape [3, 540, 960]
+shape_meta: &shape_meta
+  # acceptable types: rgb, low_dim
+  obs:
+    # image:
+    #     shape: *image_shape
+    #     type: rgb
+    point_cloud:
+      shape: [1024, 3]
+      type: point_cloud
+    agent_pos:
+      shape: [8]
+      type: low_dim
+  action:
+    shape: [8]
+
+
+dataset:
+  _target_: dpt_policy.dataset.vq_dataset.VQDataset
+  zarr_path: bc_data/data/vq.zarr
+  horizon: ${horizon}
+  pad_before: ${eval:'${n_obs_steps}-1'}
+  pad_after: ${eval:'${n_action_steps}-1'}
+  seed: 42
+  val_ratio: 0.02
+  max_train_episodes: 1000

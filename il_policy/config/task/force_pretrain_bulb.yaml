@@ -1,0 +1,30 @@
+name: force_pretrain_bulb
+
+task_name: pretrain_bulb
+
+shape_meta: &shape_meta
+  # acceptable types: rgb, low_dim
+  obs:
+    point_cloud:
+      shape: [512, 3]
+      type: point_cloud
+    agent_pos:
+      shape: [16]
+      type: low_dim
+    force:
+      shape: [6]
+      type: low_dim
+  action:
+    shape: [8]
+
+
+
+dataset:
+  _target_: il_policy.dataset.real_dataset.RealDataset
+  zarr_path: bc_data/data/force_pretrain_bulb.zarr
+  horizon: ${horizon}
+  pad_before: ${eval:'${n_obs_steps}-1'}
+  pad_after: ${eval:'${n_action_steps}-1'}
+  seed: 42
+  val_ratio: 0.00
+  max_train_episodes: 100

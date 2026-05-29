@@ -1,0 +1,34 @@
+{
+  "elements": [
+    "link_base",
+    "joint1",
+    "link1",
+    "joint2",
+    "link2",
+    "joint3",
+    "link3",
+    "joint4",
+    "link4",
+    "joint5",
+    "link5",
+    "joint6",
+    "link6",
+    "joint7",
+    "link7"
+  ],
+  "urdf_file": "xarm7.urdf",
+  "active_links_mask": [
+    false,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    false
+  ],
+  "last_link_vector": null,
+  "name": "chain",
+  "version": "v1"
+}
